@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full Proxzy · Docs</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">FP</div>
+        <div class="brand-text">
+          <h1>Full Proxzy</h1>
+          <p>Codex proxy control panel</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Dashboard
+          </a>
+          <a href="/settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </a>
+          <a class="active" href="/docs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Docs
+          </a>
+        </nav>
+        <button class="secondary-button compact-button" id="logoutButton" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Lock
+        </button>
+      </div>
+    </header>
+
+    <main class="shell docs-shell">
+      <section class="hero">
+        <div class="hero-text">
+          <span class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Documentation
+          </span>
+          <h2 class="hero-title">Setup, settings, and <span class="hero-accent">curl recipes</span></h2>
+          <p class="hero-sub">Everything you need to wire Full Proxzy into the Codex CLI or your own OpenAI-compatible client.</p>
+        </div>
+      </section>
+
+      <div class="docs-grid">
+        <aside class="docs-toc" aria-label="Table of contents">
+          <div class="docs-toc-inner">
+            <span class="toc-label">On this page</span>
+            <ul>
+              <li><a href="#local-run">Local Run</a></li>
+              <li><a href="#runtime-files">Runtime Files</a></li>
+              <li><a href="#codex-config">Codex CLI Config</a></li>
+              <li><a href="#openclaw-setup">OpenClaw Setup</a></li>
+              <li><a href="#multi-models">Multiple Models</a></li>
+              <li><a href="#settings">Settings</a></li>
+              <li><a href="#example-keys">Example Keys</a></li>
+              <li><a href="#curl-examples">Curl Examples</a></li>
+              <li><a href="#image-file-inputs">Images and Files</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="docs-main">
+          <section class="panel docs-panel" id="local-run">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <div>
+                  <h2>Local Run</h2>
+                  <p>Based on the project README and the TypeScript rewrite scaffold.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <p>Run the new TypeScript proxy from <code>full-proxzy</code>.</p>
+              <pre data-lang="bash"><code>cd /Users/poundchan/Desktop/pp/full-proxzy
+npm install
+npm run dev</code></pre>
+              <p>Open the dashboard at <code>http://127.0.0.1:3456</code>.</p>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="runtime-files">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                  <h2>Runtime Files</h2>
+                  <p>Keep credentials and runtime data out of git.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <pre data-lang="tree"><code>full-proxzy/
+  auth/
+    auth1.json
+    auth2.json
+  data/
+    settings.json
+    usage_log.jsonl
+  .env</code></pre>
+              <p><code>auth/*.json</code> stores ChatGPT auth files. <code>data/settings.json</code> stores dashboard settings. <code>usage_log.jsonl</code> stores token usage events.</p>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="codex-config">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                  <h2>Codex CLI Config</h2>
+                  <p>Use the OpenAI-compatible provider shape from the existing README/example file.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <pre data-lang="bash"><code>export CODEX_PROXY_API_KEY="fp_api_demo_replace_me"</code></pre>
+              <pre data-lang="toml"><code>model = "gpt-5.5-xhigh"
+model_provider = "dogdac"
+reasoning_effort = "xhigh"
+model_reasoning_effort = "xhigh"
+
+[model_providers.dogdac]
+name = "dogdac"
+type = "openai_compatible"
+base_url = "http://localhost:3456/v1"
+env_key = "CODEX_PROXY_API_KEY"</code></pre>
+              <p>For a hosted proxy, replace <code>base_url</code> with the hosted URL, for example <code>https://ai.dogdac.com/v1</code>.</p>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="openclaw-setup">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+                </div>
+                <div>
+                  <h2>OpenClaw Setup</h2>
+                  <p>Plug Full Proxzy into OpenClaw (<a href="https://openclaw.ai" target="_blank" rel="noopener">openclaw.ai</a>) — a self-hosted AI gateway with a browser dashboard and CLI.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <h3>1. Install OpenClaw</h3>
+              <p>OpenClaw is distributed as a global npm package. After install, run the onboard wizard to register the background daemon.</p>
+              <pre data-lang="bash"><code># Install globally
+npm install -g openclaw@latest
+
+# Onboard + install the background daemon
+openclaw onboard --install-daemon
+
+# Verify
+openclaw --version</code></pre>
+              <p>The control dashboard runs at <code>http://127.0.0.1:18789/</code>. Launch it any time with:</p>
+              <pre data-lang="bash"><code>openclaw dashboard</code></pre>
+
+              <h3>2. Edit the Config File</h3>
+              <p>Configuration lives at <code>~/.openclaw/openclaw.json</code> in JSON5 (comments + trailing commas allowed). Open it in your editor:</p>
+              <pre data-lang="bash"><code>code ~/.openclaw/openclaw.json
+# or
+nano ~/.openclaw/openclaw.json</code></pre>
+
+              <h3>3. Add Full Proxzy as a Custom Provider</h3>
+              <p>Add a provider entry under <code>models.providers</code>. Use <code>api: "openai-responses"</code> because Full Proxzy proxies the <code>/v1/responses</code> endpoint (which supports <code>reasoning.effort</code>, the suffix the proxy parses).</p>
+              <pre data-lang="json5"><code>{
+  models: {
+    mode: "merge",
+    providers: {
+      fullproxzy: {
+        baseUrl: "http://127.0.0.1:3456/v1",
+        apiKey: "${FULL_PROXZY_KEY}",
+        api: "openai-responses",
+        auth: "api-key",
+        contextWindow: 400000,
+        maxTokens: 128000,
+        models: [
+          { id: "gpt-5.5",        name: "GPT 5.5",          reasoning: true, input: ["text", "image"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.5-xhigh",  name: "GPT 5.5 · xhigh",  reasoning: true, input: ["text", "image"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.5-high",   name: "GPT 5.5 · high",   reasoning: true, input: ["text", "image"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.5-low",    name: "GPT 5.5 · low",    reasoning: true, input: ["text", "image"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.4",        name: "GPT 5.4",          reasoning: true, input: ["text", "image"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.4-mini",   name: "GPT 5.4 mini",     reasoning: true, input: ["text"],          contextWindow: 200000, maxTokens: 64000,  cost: { input: 0, output: 0 } },
+          { id: "gpt-5.3-codex",  name: "GPT 5.3 codex",    reasoning: true, input: ["text"],          contextWindow: 200000, maxTokens: 64000,  cost: { input: 0, output: 0 } },
+          { id: "gpt-5.2",        name: "GPT 5.2",          reasoning: false, input: ["text"],         contextWindow: 128000, maxTokens: 32000,  cost: { input: 0, output: 0 } },
+        ],
+      },
+    },
+  },
+  agents: {
+    defaults: {
+      model: { primary: "fullproxzy/gpt-5.5-xhigh" },
+    },
+  },
+}</code></pre>
+              <p>Key fields:</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>baseUrl</code></td>
+                    <td>Full Proxzy <code>/v1</code> URL — <code>http://127.0.0.1:3456/v1</code> for local, or your hosted domain (e.g. <code>https://ai.dogdac.com/v1</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>apiKey</code></td>
+                    <td>One of your <code>API_KEYS</code> values from Full Proxzy's <code>.env</code>. Use <code>${ENV_VAR_NAME}</code> interpolation to avoid hardcoding.</td>
+                  </tr>
+                  <tr>
+                    <td><code>api</code></td>
+                    <td><code>"openai-responses"</code> — Full Proxzy speaks both <code>/v1/responses</code> and <code>/v1/chat/completions</code>; the responses adapter passes through <code>reasoning</code> cleanly.</td>
+                  </tr>
+                  <tr>
+                    <td><code>models[].id</code></td>
+                    <td>The model name as the proxy expects it. The effort suffix (<code>-xhigh</code>, <code>-high</code>, <code>-medium</code>, <code>-low</code>) is parsed by Full Proxzy — see <a href="#multi-models">Multiple Models</a>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>agents.defaults.model.primary</code></td>
+                    <td>Format <code>providerId/modelId</code>. This is the model OpenClaw uses by default for every agent unless overridden.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3>4. Export the API Key</h3>
+              <p>Set the env var referenced by <code>${FULL_PROXZY_KEY}</code> before launching OpenClaw. Put it in your shell rc file so it sticks.</p>
+              <pre data-lang="bash"><code># Add to ~/.zshrc (macOS default) or ~/.bashrc
+export FULL_PROXZY_KEY="fp_api_demo_replace_me"
+
+# Reload
+source ~/.zshrc</code></pre>
+              <p>Or hardcode the key directly inside the config (less recommended — keep it out of git).</p>
+
+              <h3>5. Restart the Daemon and Verify</h3>
+              <pre data-lang="bash"><code># Apply the new config
+openclaw daemon restart
+
+# Sanity-check: the dashboard should list fullproxzy under Providers
+openclaw dashboard</code></pre>
+              <p>You can also probe Full Proxzy directly to confirm it answers first:</p>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/v1/models \
+  -H "Authorization: Bearer fp_api_demo_replace_me" | jq '.data[].id'</code></pre>
+
+              <h3>6. Run a Prompt</h3>
+              <pre data-lang="bash"><code># Use the default model (agents.defaults.model.primary)
+openclaw infer "explain this race condition in main.go"
+
+# Pick a model on the fly
+openclaw infer --model fullproxzy/gpt-5.4-mini "rename this variable to camelCase"
+openclaw infer --model fullproxzy/gpt-5.3-codex "scaffold a fastify endpoint"
+openclaw infer --model fullproxzy/gpt-5.5-xhigh "design a retry strategy with backoff"</code></pre>
+
+              <h3>7. Hosted Proxy (Optional)</h3>
+              <p>To point at a deployed Full Proxzy instead of <code>localhost</code>, swap the <code>baseUrl</code>:</p>
+              <pre data-lang="json5"><code>fullproxzy: {
+  baseUrl: "https://ai.dogdac.com/v1",
+  apiKey: "${FULL_PROXZY_CLOUD_KEY}",
+  api: "openai-responses",
+  // …models unchanged…
+},</code></pre>
+
+              <h3>8. Multiple Providers (local + hosted)</h3>
+              <p>Define two custom providers and pick per request via <code>--model</code>.</p>
+              <pre data-lang="json5"><code>{
+  models: {
+    mode: "merge",
+    providers: {
+      fullproxzy: {
+        baseUrl: "http://127.0.0.1:3456/v1",
+        apiKey: "${FULL_PROXZY_KEY}",
+        api: "openai-responses",
+        models: [
+          { id: "gpt-5.5-xhigh", name: "Local · xhigh", reasoning: true, input: ["text"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.4-mini",  name: "Local · mini",  reasoning: true, input: ["text"], contextWindow: 200000, maxTokens: 64000,  cost: { input: 0, output: 0 } },
+        ],
+      },
+      fullproxzy_cloud: {
+        baseUrl: "https://ai.dogdac.com/v1",
+        apiKey: "${FULL_PROXZY_CLOUD_KEY}",
+        api: "openai-responses",
+        models: [
+          { id: "gpt-5.5-xhigh", name: "Cloud · xhigh", reasoning: true, input: ["text"], contextWindow: 400000, maxTokens: 128000, cost: { input: 0, output: 0 } },
+          { id: "gpt-5.3-codex", name: "Cloud · codex", reasoning: true, input: ["text"], contextWindow: 200000, maxTokens: 64000,  cost: { input: 0, output: 0 } },
+        ],
+      },
+    },
+  },
+  agents: {
+    defaults: {
+      model: { primary: "fullproxzy/gpt-5.5-xhigh" },
+    },
+  },
+}</code></pre>
+              <pre data-lang="bash"><code>openclaw infer --model fullproxzy/gpt-5.5-xhigh         "local heavy task"
+openclaw infer --model fullproxzy_cloud/gpt-5.3-codex   "cloud refactor"</code></pre>
+
+              <h3>Troubleshooting</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symptom</th>
+                    <th>Fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>401 Unauthorized</code> from OpenClaw</td>
+                    <td>The resolved <code>apiKey</code> does not match any value in <code>API_KEYS</code> in Full Proxzy's <code>.env</code>. Check the env var that <code>${FULL_PROXZY_KEY}</code> resolves to.</td>
+                  </tr>
+                  <tr>
+                    <td><code>ECONNREFUSED 127.0.0.1:3456</code></td>
+                    <td>The proxy isn't running. Start it with <code>npm run dev</code> or <code>docker compose up -d</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Provider not visible in dashboard</td>
+                    <td>Run <code>openclaw daemon restart</code> after editing <code>openclaw.json</code>. JSON5 syntax errors silently disable the provider — validate with <code>openclaw config check</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Model not found</td>
+                    <td>Add it under <code>providers.fullproxzy.models</code>, and ensure the base model exists in Full Proxzy's <code>ALLOWED_MODELS</code> (effort suffix is stripped automatically).</td>
+                  </tr>
+                  <tr>
+                    <td>Stream cuts off mid-response</td>
+                    <td>Full Proxzy idle timeout is 10 min; if it still trips, inspect <code>data/request_log.jsonl</code> for the failing entry's <code>silence_before_finish_ms</code> and <code>upstream.event_types</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="multi-models">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/></svg>
+                </div>
+                <div>
+                  <h2>Multiple Models</h2>
+                  <p>Switch between models per task using Codex CLI profiles.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <h3>Available Models</h3>
+              <p>Each base model accepts an effort suffix: <code>-xhigh</code>, <code>-high</code>, <code>-medium</code>, <code>-low</code>. The proxy strips the suffix and forwards the upstream model name with the matching <code>reasoning.effort</code>.</p>
+              <pre data-lang="text"><code>gpt-5.5         gpt-5.5-xhigh    gpt-5.5-high     gpt-5.5-low
+gpt-5.4         gpt-5.4-mini     gpt-5.3-codex    gpt-5.2</code></pre>
+
+              <h3>Profiles in <code>~/.codex/config.toml</code></h3>
+              <p>Define a single provider then declare profiles for each model setup. Switch with <code>codex --profile NAME</code>.</p>
+              <pre data-lang="toml"><code># Default settings (used when no --profile is passed)
+model = "gpt-5.5-xhigh"
+model_provider = "dogdac"
+reasoning_effort = "xhigh"
+model_reasoning_effort = "xhigh"
+
+[model_providers.dogdac]
+name = "dogdac"
+type = "openai_compatible"
+base_url = "http://localhost:3456/v1"
+env_key = "CODEX_PROXY_API_KEY"
+
+# Fast iteration on a smaller model
+[profiles.fast]
+model = "gpt-5.4-mini"
+model_provider = "dogdac"
+reasoning_effort = "low"
+model_reasoning_effort = "low"
+
+# Deep reasoning for hard problems
+[profiles.deep]
+model = "gpt-5.5-xhigh"
+model_provider = "dogdac"
+reasoning_effort = "xhigh"
+model_reasoning_effort = "xhigh"
+
+# Codex-tuned model for code-heavy tasks
+[profiles.codex]
+model = "gpt-5.3-codex"
+model_provider = "dogdac"
+reasoning_effort = "high"
+model_reasoning_effort = "high"
+
+# Cheap & quick — minimal reasoning
+[profiles.quick]
+model = "gpt-5.4"
+model_provider = "dogdac"
+reasoning_effort = "low"
+model_reasoning_effort = "low"</code></pre>
+
+              <h3>Invoke a Profile</h3>
+              <pre data-lang="bash"><code>codex --profile fast   "rename this variable"
+codex --profile deep   "explain this race condition"
+codex --profile codex  "refactor to async/await"
+codex --profile quick  "summarize this file"</code></pre>
+
+              <h3>One-shot Override</h3>
+              <p>Override the model on a single invocation without editing the config file.</p>
+              <pre data-lang="bash"><code>codex -m gpt-5.5-low      "small change"
+codex -m gpt-5.3-codex    "scaffold a CLI"</code></pre>
+
+              <h3>Multiple Providers</h3>
+              <p>Run two proxies (e.g., local + hosted) and pick per profile.</p>
+              <pre data-lang="toml"><code>[model_providers.dogdac]
+name = "dogdac"
+type = "openai_compatible"
+base_url = "http://localhost:3456/v1"
+env_key = "CODEX_PROXY_API_KEY"
+
+[model_providers.dogdac_cloud]
+name = "dogdac_cloud"
+type = "openai_compatible"
+base_url = "https://ai.dogdac.com/v1"
+env_key = "CODEX_PROXY_CLOUD_KEY"
+
+[profiles.local-deep]
+model = "gpt-5.5-xhigh"
+model_provider = "dogdac"
+reasoning_effort = "xhigh"
+
+[profiles.cloud-deep]
+model = "gpt-5.5-xhigh"
+model_provider = "dogdac_cloud"
+reasoning_effort = "xhigh"</code></pre>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="settings">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </div>
+                <div>
+                  <h2>Settings</h2>
+                  <p>Account selection and service tier defaults are stored in <code>data/settings.json</code>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>Value</th>
+                    <th>Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>accountMode</code></td>
+                    <td><code>balanced</code></td>
+                    <td>Use accounts with lower primary and weekly usage first.</td>
+                  </tr>
+                  <tr>
+                    <td><code>accountMode</code></td>
+                    <td><code>sequential</code></td>
+                    <td>Use the active account until it is limited, then rotate to the next account.</td>
+                  </tr>
+                  <tr>
+                    <td><code>serviceTier</code></td>
+                    <td><code>default</code></td>
+                    <td>Leave <code>service_tier</code> unset unless a request overrides it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>serviceTier</code></td>
+                    <td><code>fast</code></td>
+                    <td>Use Codex fast mode by forwarding upstream <code>service_tier: "priority"</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="example-keys">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <div>
+                  <h2>Example Keys</h2>
+                  <p>Use separate keys for dashboard APIs and OpenAI-compatible APIs.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Used For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>fp_client_demo_replace_me</code></td>
+                    <td>Dashboard and management routes under <code>/api/*</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>fp_api_demo_replace_me</code></td>
+                    <td>OpenAI-compatible routes under <code>/v1/*</code></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>These are sample values for the examples below. Replace them with the real values from <code>CLIENT_KEYS</code> and <code>API_KEYS</code>.</p>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="curl-examples">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <div>
+                  <h2>Curl Examples</h2>
+                  <p>Dashboard APIs and OpenAI-compatible endpoints.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <h3>Health</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/health | jq</code></pre>
+
+              <h3>Read Settings</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/api/settings \
+  -H "Authorization: Bearer fp_client_demo_replace_me" | jq</code></pre>
+
+              <h3>Switch to Balanced</h3>
+              <pre data-lang="bash"><code>curl -s -X PUT http://127.0.0.1:3456/api/settings \
+  -H "Authorization: Bearer fp_client_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{"accountMode":"balanced"}' | jq</code></pre>
+
+              <h3>Switch to Sequential</h3>
+              <pre data-lang="bash"><code>curl -s -X PUT http://127.0.0.1:3456/api/settings \
+  -H "Authorization: Bearer fp_client_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{"accountMode":"sequential"}' | jq</code></pre>
+
+              <h3>Enable Fast Service Tier</h3>
+              <pre data-lang="bash"><code>curl -s -X PUT http://127.0.0.1:3456/api/settings \
+  -H "Authorization: Bearer fp_client_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{"serviceTier":"fast"}' | jq</code></pre>
+
+              <h3>Accounts and Per-User Limits</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/api/auth/accounts \
+  -H "Authorization: Bearer fp_client_demo_replace_me" | jq</code></pre>
+
+              <h3>Active Rate Limit</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/api/codex/rate-limits \
+  -H "Authorization: Bearer fp_client_demo_replace_me" | jq '{
+  plan_type,
+  primary: .rate_limit.primary_window,
+  weekly: .rate_limit.secondary_window
+}'</code></pre>
+
+              <h3>Usage Summary</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/api/usage/dashboard \
+  -H "Authorization: Bearer fp_client_demo_replace_me" | jq</code></pre>
+
+              <h3>List OpenAI-Compatible Models</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/v1/models \
+  -H "Authorization: Bearer fp_api_demo_replace_me" | jq</code></pre>
+
+              <h3>Chat Completions</h3>
+              <pre data-lang="bash"><code>curl -s http://127.0.0.1:3456/v1/chat/completions \
+  -H "Authorization: Bearer fp_api_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-5.5",
+    "messages": [
+      {"role": "user", "content": "Say hello in Thai"}
+    ]
+  }' | jq</code></pre>
+
+              <h3>Streaming Chat Completions</h3>
+              <pre data-lang="bash"><code>curl -N http://127.0.0.1:3456/v1/chat/completions \
+  -H "Authorization: Bearer fp_api_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-5.5-xhigh",
+    "stream": true,
+    "messages": [
+      {"role": "user", "content": "Explain rate limits briefly"}
+    ]
+  }'</code></pre>
+
+              <h3>Codex Responses Endpoint</h3>
+              <pre data-lang="bash"><code>curl -N http://127.0.0.1:3456/v1/responses \
+  -H "Authorization: Bearer fp_api_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-5.5-xhigh",
+    "stream": true,
+    "instructions": "You are Codex, a helpful coding assistant.",
+    "input": [
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {"type": "input_text", "text": "Show a Python retry decorator"}
+        ]
+      }
+    ],
+    "store": false
+  }'</code></pre>
+            </div>
+          </section>
+
+          <section class="panel docs-panel" id="image-file-inputs">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div>
+                  <h2>Images and Files</h2>
+                  <p>Send local files as base64 data through the Responses endpoint.</p>
+                </div>
+              </div>
+            </div>
+            <div class="docs-content">
+              <h3>Image Input</h3>
+              <pre data-lang="bash"><code>IMAGE_PATH="./image.png"
+IMAGE_MIME="$(file -b --mime-type "$IMAGE_PATH")"
+IMAGE_B64="$(base64 -i "$IMAGE_PATH" | tr -d '\n')"
+
+curl -s http://127.0.0.1:3456/v1/responses \
+  -H "Authorization: Bearer fp_api_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"gpt-5.5\",
+    \"stream\": false,
+    \"input\": [{
+      \"role\": \"user\",
+      \"content\": [
+        {\"type\": \"input_text\", \"text\": \"Describe this image in Thai\"},
+        {\"type\": \"input_image\", \"image_url\": \"data:$IMAGE_MIME;base64,$IMAGE_B64\"}
+      ]
+    }]
+  }"</code></pre>
+
+              <h3>PDF or Document Input</h3>
+              <pre data-lang="bash"><code>FILE_PATH="./document.pdf"
+FILE_NAME="$(basename "$FILE_PATH")"
+FILE_B64="$(base64 -i "$FILE_PATH" | tr -d '\n')"
+
+curl -s http://127.0.0.1:3456/v1/responses \
+  -H "Authorization: Bearer fp_api_demo_replace_me" \
+  -H "Content-Type: application/json" \
+  -d "$(FILE_NAME="$FILE_NAME" FILE_B64="$FILE_B64" node -e '
+    const payload = {
+      model: "gpt-5.5",
+      stream: false,
+      input: [{
+        role: "user",
+        content: [
+          { type: "input_file", filename: process.env.FILE_NAME, file_data: process.env.FILE_B64 },
+          { type: "input_text", text: "Summarize this file in Thai" }
+        ]
+      }]
+    };
+    console.log(JSON.stringify(payload));
+  ')"</code></pre>
+              <p>This proxy currently accepts image and file inputs inline as base64 through <code>/v1/responses</code>. It does not expose a separate multipart <code>/v1/files</code> upload route.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>Full Proxzy · running locally</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Built for Codex CLI</span>
+      </footer>
+    </main>
+    <script src="/session.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+services:
+  full-proxzy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: full-proxzy
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${CODEX_PROXY_PORT:-3456}:3456"
+    environment:
+      NODE_ENV: production
+      PORT: "3456"
+      HOST: 0.0.0.0
+      PUBLIC_BASE_URL: "http://localhost:${CODEX_PROXY_PORT:-3456}"
+      AUTH_DIR: /app/auth
+      DATA_DIR: /app/data
+      CLIENT_KEYS: "${CLIENT_KEYS:?Set CLIENT_KEYS in .env}"
+      CLIENT_SESSION_SECRET: "${CLIENT_SESSION_SECRET:-}"
+      CLIENT_SESSION_TTL_HOURS: "${CLIENT_SESSION_TTL_HOURS:-12}"
+      API_KEYS: "${API_KEYS:?Set API_KEYS in .env}"
+      DEFAULT_MODEL: "${DEFAULT_MODEL:-gpt-5.5}"
+      ALLOWED_MODELS: "${ALLOWED_MODELS:-gpt-5.5,gpt-5.5-xhigh,gpt-5.4,gpt-5.4-mini,gpt-5.3-codex,gpt-5.2}"
+    volumes:
+      - ./auth:/app/auth
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3456/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

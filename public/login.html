@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full Proxzy · คีย์สำหรับผู้ใช้งาน</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="login-page">
+    <div class="aurora" aria-hidden="true"></div>
+
+    <main class="login-shell">
+      <section class="login-panel" aria-labelledby="loginTitle">
+        <div class="brand login-brand">
+          <div class="mark" aria-hidden="true">FP</div>
+          <div class="brand-text">
+            <h1>Full Proxzy</h1>
+            <p>เข้าสู่ระบบไคลเอนต์</p>
+          </div>
+        </div>
+
+        <div class="login-copy">
+          <span class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            แดชบอร์ดได้รับการป้องกัน
+          </span>
+          <h2 id="loginTitle">กรอกคีย์ผู้ใช้งาน</h2>
+        </div>
+
+        <form class="login-form" id="loginForm">
+          <label class="field">
+            <span>คีย์ผู้ใช้งาน (Client Key)</span>
+            <input id="clientKeyInput" name="clientKey" type="password" autocomplete="current-password" spellcheck="false" required>
+          </label>
+          <button class="save-button full-button" id="loginButton" type="submit">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            ปลดล็อก
+          </button>
+          <p class="auth-message" id="loginMessage" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/login.js" defer></script>
+  </body>
+</html>

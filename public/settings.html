@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full Proxzy · การตั้งค่า</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">FP</div>
+        <div class="brand-text">
+          <h1>Full Proxzy</h1>
+          <p>แผงควบคุมพร็อกซี Codex</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            แดชบอร์ด
+          </a>
+          <a class="active" href="/settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            การตั้งค่า
+          </a>
+          <a href="/docs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            คู่มือการใช้งาน
+          </a>
+        </nav>
+        <span class="status-pill" id="settingsStatus">กำลังโหลด</span>
+        <button class="secondary-button compact-button" id="logoutButton" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          ล็อก
+        </button>
+      </div>
+    </header>
+
+    <main class="shell narrow-shell">
+      <section class="hero">
+        <div class="hero-text">
+          <span class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            การตั้งค่าระบบ
+          </span>
+          <h2 class="hero-title">ปรับแต่ง <span class="hero-accent">พฤติกรรมพร็อกซี</span></h2>
+          <p class="hero-sub">เลือกวิธีการสลับสับเปลี่ยนบัญชีใช้งานภายในกลุ่ม และกำหนดว่าให้เรียกใช้โหมดประมวลผลเร็ว (Fast Mode) ของ Codex เป็นหลักเริ่มต้นหรือไม่ การบันทึกค่าจะถูกเก็บที่ <code>data/settings.json</code></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-14h-8l1-6z"/></svg>
+            </div>
+            <div>
+              <h2>โหมดการประมวลผล (Service Tier)</h2>
+              <p>เลือกโหมดขีดความเร็วเริ่มต้นของ Codex สำหรับคำสั่งที่ส่งผ่านพร็อกซี</p>
+            </div>
+          </div>
+          <span class="mini-state" id="tierState">กำลังโหลด</span>
+        </div>
+        <div class="settings-page-body">
+          <div class="mode-grid">
+            <label class="mode-card">
+              <input type="radio" name="serviceTier" value="default">
+              <span>
+                <div class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12 16 8"/></svg>
+                </div>
+                <strong>ค่าเริ่มต้น (Default)</strong>
+                <small>ไม่ระบุตัวแปร <code>service_tier</code> นอกเสียจากว่ามีคำสั่งจากลูกข่ายระบุทับมา</small>
+              </span>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="serviceTier" value="fast">
+              <span>
+                <div class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46L12.5 10H20a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46L11.5 14H4z"/></svg>
+                </div>
+                <strong>โหมดตอบกลับเร็ว (Fast Mode)</strong>
+                <small>เปิดใช้โหมดตอบกลับเร็วของ Codex โดยชี้พารามิเตอร์ของเซิร์ฟเวอร์ต้นทางไปที่ <code>service_tier: "priority"</code></small>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <h2>โหมดสลับบัญชี (Account Mode)</h2>
+              <p>เลือกวิธีที่ระบบพร็อกซีใช้ในการคัดเลือกบัญชีใช้งานสำหรับคำสั่งร้องขอถัดไป</p>
+            </div>
+          </div>
+          <span class="mini-state" id="modeState">กำลังโหลด</span>
+        </div>
+        <div class="settings-page-body">
+          <div class="mode-grid">
+            <label class="mode-card">
+              <input type="radio" name="accountMode" value="balanced">
+              <span>
+                <div class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="6 8 6 17 18 17 18 8"/><line x1="3" y1="8" x2="9" y2="8"/><line x1="15" y1="8" x2="21" y2="8"/></svg>
+                </div>
+                <strong>แบบกระจายโหลด (Balanced)</strong>
+                <small>เลือกบัญชีที่มีประวัติอัตราการใช้งานหลักและรายสัปดาห์ต่ำที่สุดก่อน</small>
+              </span>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="accountMode" value="sequential">
+              <span>
+                <div class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+                </div>
+                <strong>แบบตามลำดับ (Sequential)</strong>
+                <small>ใช้งานบัญชีปัจจุบันไปเรื่อย ๆ จนกระทั่งเต็มพิกัดโควตา จากนั้นค่อยขยับไปบัญชีถัดไป</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="settings-actions">
+            <button class="secondary-button" id="reloadSettingsButton" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15A9 9 0 0 1 5.64 18.36L1 14"/></svg>
+              โหลดใหม่
+            </button>
+            <button class="save-button" id="saveSettingsButton" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              บันทึกการตั้งค่า
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-icon icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h2>บัญชีผู้ใช้</h2>
+              <p>บัญชีที่ลงทะเบียนในระบบ และค่าประเมินขีดจำกัดความเร็วล่าสุด</p>
+            </div>
+          </div>
+          <span class="mini-state" id="accountState">กำลังโหลด</span>
+        </div>
+        <div class="upload-card" id="uploadArea">
+          <div class="upload-title">อัปโหลดบัญชีใหม่ (Add ChatGPT Account)</div>
+          
+          <div class="upload-tips">
+            <div>
+              💡 <strong>คำแนะนำ</strong>: ไฟล์ยืนยันตัวตนนี้ถูกสร้างขึ้นหลังจากล็อกอินผ่านระบบ Codex คุณสามารถคัดลอกไฟล์ <code>auth.json</code> จากไดเรกทอรีส่วนตัวในเครื่องมาอัปโหลดได้ทันที
+            </div>
+            
+            <div class="os-paths">
+              <div class="os-path-card">
+                <div>ระบบ macOS / Linux</div>
+                <code>~/.codex/auth.json</code>
+              </div>
+              <div class="os-path-card">
+                <div>ระบบ Windows</div>
+                <code>%USERPROFILE%\.codex\auth.json</code>
+              </div>
+            </div>
+            
+            <div class="script-tip">
+              <span>🔍 <strong>ตัวช่วยค้นหา</strong>: หากหาพาธไม่เจอ ให้รันคำสั่งนี้บนเครื่องคอมพิวเตอร์ของคุณในโฟลเดอร์โปรเจกต์:</span>
+              <code>npm run find-auth</code>
+            </div>
+          </div>
+
+          <div class="upload-row">
+            <input type="file" id="authFileInput" class="hidden-file-input" accept=".json" tabindex="-1">
+            <button class="secondary-button compact-button" type="button" onclick="document.getElementById('authFileInput').click()">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เลือกไฟล์ JSON
+            </button>
+            <span id="selectedFileName" class="file-pill">ยังไม่ได้เลือกไฟล์</span>
+            <button class="save-button compact-button" id="uploadAuthButton" type="button" disabled>
+              อัปโหลดบัญชี
+            </button>
+          </div>
+          <p id="uploadMessage" style="font-size: 0.85rem; margin: 0; display: none;" role="status"></p>
+        </div>
+        <div class="account-list" id="settingsAccountList">
+          <div class="empty-row">กำลังโหลดข้อมูลบัญชี...</div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Full Proxzy · ทำงานในเครื่อง (Local)</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>พัฒนาสำหรับ Codex CLI</span>
+      </footer>
+    </main>
+
+    <script src="/session.js" defer></script>
+    <script src="/settings.js" defer></script>
+  </body>
+</html>

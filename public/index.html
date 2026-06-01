@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full Proxzy · แดชบอร์ด</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">FP</div>
+        <div class="brand-text">
+          <h1>Full Proxzy</h1>
+          <p>แผงควบคุมพร็อกซี Codex</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="active" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            แดชบอร์ด
+          </a>
+          <a href="/settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            การตั้งค่า
+          </a>
+          <a href="/docs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            คู่มือการใช้งาน
+          </a>
+        </nav>
+        <span class="status-pill" id="healthStatus">กำลังตรวจสอบ</span>
+        <button class="secondary-button compact-button" id="logoutButton" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          ล็อก
+        </button>
+        <button class="icon-button" id="refreshButton" type="button" title="Refresh dashboard" aria-label="Refresh dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15A9 9 0 0 1 5.64 18.36L1 14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-text">
+          <span class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            พร็อกซี Codex พร้อมทำงาน
+          </span>
+          <h2 class="hero-title">แผงควบคุมสำหรับ <span class="hero-accent">กลุ่มบัญชี ChatGPT</span> ของคุณ</h2>
+          <p class="hero-sub">ตรวจสอบขีดจำกัดความเร็ว, การสลับหมุนเวียนบัญชี, และการใช้งานโทเค็นของบัญชี ChatGPT ทั้งหมดที่เชื่อมต่อได้ในแผงเดียว</p>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span>ที่อยู่ปลายทาง (Endpoint)</span>
+            <strong>localhost:3456</strong>
+          </div>
+          <div>
+            <span>ผู้ให้บริการ (Provider)</span>
+            <strong>รองรับรูปแบบ OpenAI</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Proxy summary">
+        <article class="metric-panel">
+          <div class="metric-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="metric-label">บัญชีผู้ใช้ทั้งหมด</span>
+          <strong class="metric-value" id="accountCount">0</strong>
+          <span class="metric-note" id="activeAccount">ไม่มีบัญชีที่กำลังใช้งาน</span>
+        </article>
+        <article class="metric-panel">
+          <div class="metric-icon icon-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <span class="metric-label">การใช้งานหลัก</span>
+          <strong class="metric-value" id="poolUsage">0%</strong>
+          <span class="metric-note" id="poolReset">ไม่ทราบเวลาเริ่มใหม่</span>
+        </article>
+        <article class="metric-panel">
+          <div class="metric-icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span class="metric-label">การใช้งานรายสัปดาห์</span>
+          <strong class="metric-value" id="weeklyUsage">0%</strong>
+          <span class="metric-note" id="weeklyReset">ไม่ทราบเวลาเริ่มใหม่</span>
+        </article>
+        <article class="metric-panel">
+          <div class="metric-icon icon-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          </div>
+          <span class="metric-label">จำนวนโทเค็นทั้งหมด</span>
+          <strong class="metric-value" id="totalTokens">0</strong>
+          <span class="metric-note" id="requestCount">0 คำขอ</span>
+        </article>
+        <article class="metric-panel">
+          <div class="metric-icon icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/></svg>
+          </div>
+          <span class="metric-label">โมเดลทั้งหมด</span>
+          <strong class="metric-value" id="modelCount">0</strong>
+          <span class="metric-note" id="defaultModel">ตั้งค่าภายในระบบ</span>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div class="main-column">
+          <section class="panel">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <h2>กลุ่มบัญชีผู้ใช้</h2>
+                  <p>บัญชีผู้ใช้ที่ทำงานอยู่และสถานะความเร็ว (Rate-Limit) ล่าสุด</p>
+                </div>
+              </div>
+              <span class="mini-state" id="accountState">กำลังโหลด</span>
+            </div>
+            <div class="account-list" id="accountList">
+              <div class="empty-row">กำลังโหลดข้อมูลบัญชีผู้ใช้...</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div class="panel-heading">
+                <div class="panel-icon icon-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div>
+                  <h2>การใช้งานโทเค็น</h2>
+                  <p>สรุปจำนวนการใช้โทเค็นรวมจากประวัติบันทึก JSONL</p>
+                </div>
+              </div>
+              <span class="mini-state" id="usageState">กำลังโหลด</span>
+            </div>
+            <div class="usage-grid">
+              <div>
+                <span>คำสั่ง (Input)</span>
+                <strong id="inputTokens">0</strong>
+              </div>
+              <div>
+                <span>ผลลัพธ์ (Output)</span>
+                <strong id="outputTokens">0</strong>
+              </div>
+              <div>
+                <span>แคช (Cached)</span>
+                <strong id="cachedTokens">0</strong>
+              </div>
+              <div>
+                <span>การวิเคราะห์ (Reasoning)</span>
+                <strong id="reasoningTokens">0</strong>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>เอนด์พอยต์</th>
+                    <th>จำนวนคำขอ</th>
+                    <th>โทเค็นรวม</th>
+                  </tr>
+                </thead>
+                <tbody id="endpointUsage">
+                  <tr><td colspan="3">ไม่มีข้อมูลการใช้งาน</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel">
+            <div class="panel-header compact">
+              <div class="panel-heading">
+                <div class="panel-icon icon-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <div>
+                  <h2>เส้นทางเชื่อมต่อ (Endpoints)</h2>
+                  <p>ประวัติและเส้นทางในระบบ</p>
+                </div>
+              </div>
+            </div>
+            <div class="endpoint-list">
+              <code>GET /health</code>
+              <code>GET /api/auth/accounts</code>
+              <code>GET /api/codex/models</code>
+              <code>GET /api/codex/rate-limits</code>
+              <code>POST /v1/responses</code>
+              <code>POST /v1/chat/completions</code>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header compact">
+              <div class="panel-heading">
+                <div class="panel-icon icon-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/></svg>
+                </div>
+                <div>
+                  <h2>โมเดลที่ใช้งานได้ (Models)</h2>
+                  <p>โมเดลที่เซิร์ฟเวอร์พร็อกซีอนุญาต</p>
+                </div>
+              </div>
+            </div>
+            <div class="model-list" id="modelList">
+              <span class="tag">กำลังโหลด</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header compact">
+              <div class="panel-heading">
+                <div class="panel-icon icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12 16 8"/></svg>
+                </div>
+                <div>
+                  <h2>ขีดจำกัดความเร็ว (Rate Limit)</h2>
+                  <p>สถานะอัตราการใช้งานเซิร์ฟเวอร์ต้นทางล่าสุด</p>
+                </div>
+              </div>
+            </div>
+            <div class="rate-box">
+              <div>
+                <div class="bar-label"><span>หน้าต่างหลัก (Primary)</span><strong id="ratePrimaryLabel">0%</strong></div>
+                <div class="rate-bar" aria-hidden="true">
+                  <div id="rateFill"></div>
+                </div>
+              </div>
+              <div>
+                <div class="bar-label"><span>รายสัปดาห์ (Weekly)</span><strong id="rateWeeklyLabel">0%</strong></div>
+                <div class="rate-bar" aria-hidden="true">
+                  <div id="weeklyRateFill"></div>
+                </div>
+              </div>
+              <div class="rate-meta">
+                <span id="ratePlan">ไม่ทราบประเภทแพลน</span>
+                <strong id="rateStatus">กำลังรอข้อมูล</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="site-footer">
+        <span>Full Proxzy · ทำงานในเครื่อง (Local)</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>พัฒนาสำหรับ Codex CLI</span>
+      </footer>
+    </main>
+
+    <script src="/session.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
