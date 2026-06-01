@@ -23,6 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   
+  // File select button — trigger hidden file input via addEventListener (CSP-safe)
+  $("selectFileButton").addEventListener("click", () => {
+    $("authFileInput").click();
+  });
+
   // File upload logic
   $("authFileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
@@ -289,6 +294,6 @@ function usageColor(percent) {
 function showUploadMsg(text, type) {
   const msg = $("uploadMessage");
   msg.textContent = text;
-  msg.style.display = "block";
-  msg.style.color = type === "ok" ? "var(--green)" : type === "bad" ? "var(--red)" : "var(--amber)";
+  msg.classList.remove("ok", "warn", "bad");
+  msg.classList.add("visible", type);
 }

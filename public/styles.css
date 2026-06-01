@@ -1835,3 +1835,27 @@ code {
   color: #fff;
 }
 
+.upload-message {
+  font-size: 0.85rem;
+  margin: 0;
+  display: none;
+  line-height: 1.5;
+  padding: 4px 0;
+}
+
+.upload-message.visible {
+  display: block;
+}
+
+.upload-message.ok {
+  color: var(--green);
+}
+
+.upload-message.warn {
+  color: var(--amber);
+}
+
+.upload-message.bad {
+  color: var(--red);
+}
+
