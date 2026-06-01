@@ -315,6 +315,7 @@ export class AccountPoolService {
     const filePath = path.join(this.authDir, fileName);
 
     this.suppressWatch(1500);
+    fs.mkdirSync(this.authDir, { recursive: true });
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
 
     this.loadFromDisk();
