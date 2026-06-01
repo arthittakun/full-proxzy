@@ -76,6 +76,8 @@ export function createApp() {
   });
 
   app.use(express.static(publicDir, { index: false }));
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  app.use("/docs/images", express.static(path.join(rootDir, "docs", "images"), { index: false }));
 
   app.get("/health", (_req, res) => {
     res.json({ ok: true });

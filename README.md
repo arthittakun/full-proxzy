@@ -9,6 +9,28 @@
 
 ---
 
+## 📸 ภาพตัวอย่างแผงควบคุมและเอกสาร (Interface Showcase)
+
+<p align="center">
+  <strong>🖥️ แดชบอร์ดควบคุมบัญชี (Account Pool Dashboard)</strong>
+  <br/>
+  <img src="docs/images/dashboard.png" alt="Full Proxzy Dashboard" width="900" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); margin: 15px 0;" />
+</p>
+
+<p align="center">
+  <strong>⚙️ การตั้งค่าพฤติกรรมพรีเซตพอนิกซี (Proxy Settings & Account Upload)</strong>
+  <br/>
+  <img src="docs/images/settings.png" alt="Full Proxzy Settings" width="900" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); margin: 15px 0;" />
+</p>
+
+<p align="center">
+  <strong>📖 คู่มือการเชื่อมต่อและเอนด์พอยต์ใช้งาน (API Documentation & Curl Recipes)</strong>
+  <br/>
+  <img src="docs/images/docs.png" alt="Full Proxzy Docs" width="900" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); margin: 15px 0;" />
+</p>
+
+---
+
 ## 🌟 ฟีเจอร์เด่น (Key Features)
 
 -   🔄 **Automated Session Rotation:** สลับสับเปลี่ยนบัญชี ChatGPT ให้อัตโนมัติ ป้องกันปัญหา Rate-Limit เต็มขีดจำกัด
