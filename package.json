@@ -1,6 +1,7 @@
 {
-  "name": "full-proxzy",
+  "name": "codex-pool-proxy",
   "version": "0.1.0",
+  "description": "A premium local proxy server and dashboard for managing ChatGPT account pools with seamless session cycling, real-time rate limit tracking, and unified OpenAI-compatible API endpoints.",
   "private": true,
   "type": "module",
   "scripts": {
